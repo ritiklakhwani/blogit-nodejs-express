@@ -51,7 +51,6 @@ textarea {
     text-decoration: none;
     margin: 4px 2px;
     cursor: pointer;
-    
 }
 
 .btn-delete {
@@ -209,8 +208,8 @@ img{
 }
 
 .footer {
-    display: flex;
-    justify-content: center;
+    margin: 4rem;
+    text-align: center;
 }
 
 @media only screen and (min-width: 768px) {
@@ -231,10 +230,102 @@ img{
     transition: filter 0.1s;
 }
 
-.article-ul li::not(:last-child) {
+.article_ul li::not(:last-child) {
     border-bottom: 1px solid var(--gray-light);
 }
 
-.article-ul li:hover {
+.article_ul li:hover {
     filter: none;
 }
+
+
+.article_ul li {
+    transition: transform 0.3s ease, filter 0.3s ease; /* smooth in & out */
+  }
+  
+/* .article_ul:hover li {
+    filter: blur(3px);
+} */
+
+.article_ul:hover li:hover {
+    filter: none;            /* hovered one stays clear */
+  transform: scale(1.1);   /* hovered one grows */
+  /* z-index: 1;     */
+}
+
+/* .pagination{
+    font-size: 1.3rem;
+    color: var(--gray);
+    text-decoration: none;
+    margin-top: 40px;
+    display: inline-block;
+}
+
+.pagination:hover {
+    color: var(--black);
+} */
+
+.article {
+    white-space: pre-wrap;
+}
+
+.searchBar {
+    visibility: hidden;
+    transform: translate(-100px);
+    background-color: var(--black);
+    padding: 4px 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.searchBar.open{
+    transform: translate(0);
+    transition: transform 0.1s;
+}
+
+.searchBar input {
+    margin: 0;
+    padding: 0;
+}
+
+#searchClose {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--gray-light);
+    padding: 15px;
+}
+
+/* Dashboard Admin */
+.admin-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .admin-posts {
+    padding: 0;
+    margin: 0;
+  }
+  
+  .admin-post-controls form {
+    display: inline-block;
+  }
+  
+  .admin-post-controls .btn  {
+    display: inline-block;
+    background-color: var(--black);
+    color: var(--gray-light);
+    border: 0;
+    text-decoration: none;
+    font-size: .8rem;
+    padding: 4px 8px;
+    line-height: 2;
+  }
+  
+  .admin-posts li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
